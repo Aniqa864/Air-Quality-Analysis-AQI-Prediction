@@ -1,0 +1,115 @@
+{
+  "train_records": 18439,
+  "train_records_before_aqi_filter": 18528,
+  "out_of_documented_range_training_records_excluded": 89,
+  "test_records": 4640,
+  "test_records_out_of_documented_range_excluded": 0,
+  "train_period": {
+    "start": "2026-08-04 00:00:00",
+    "end": "2026-11-08 11:00:00"
+  },
+  "test_period": {
+    "start": "2026-11-08 12:00:00",
+    "end": "2026-12-02 15:00:00"
+  },
+  "split_cutoff_timestamp": "2026-11-08 12:00:00",
+  "model_comparison": [
+    {
+      "model_name": "Mean Baseline (Dummy)",
+      "r2_score": -0.5647,
+      "rmse": 71.2344,
+      "mae": 56.9126,
+      "is_primary": false
+    },
+    {
+      "model_name": "Linear Regression Baseline",
+      "r2_score": 0.5885,
+      "rmse": 36.5291,
+      "mae": 26.6885,
+      "is_primary": false
+    },
+    {
+      "model_name": "Random Forest Regressor",
+      "r2_score": 0.7179,
+      "rmse": 30.2469,
+      "mae": 22.8182,
+      "is_primary": true
+    }
+  ],
+  "random_forest_metrics": {
+    "r2_score": 0.7179,
+    "rmse": 30.2469,
+    "mae": 22.8182
+  },
+  "aqi_range_sensitivity": {
+    "documented_aqi_range": {
+      "minimum": 0,
+      "maximum": 500
+    },
+    "split_cutoff_timestamp": "2026-11-08 12:00:00",
+    "common_valid_test_records": 4640,
+    "with_flagged_training_records": {
+      "train_records": 18528,
+      "flagged_training_records": 89,
+      "metrics": {
+        "r2_score": 0.7253,
+        "rmse": 29.849,
+        "mae": 22.6653
+      }
+    },
+    "excluding_flagged_training_records": {
+      "train_records": 18439,
+      "flagged_training_records": 0,
+      "metrics": {
+        "r2_score": 0.7179,
+        "rmse": 30.2469,
+        "mae": 22.8182
+      }
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "pm2_5",
+      "display_name": "PM2.5 (\u00b5g/m\u00b3)",
+      "importance": 0.559851,
+      "importance_pct": 55.99
+    },
+    {
+      "feature": "pm10",
+      "display_name": "PM10 (\u00b5g/m\u00b3)",
+      "importance": 0.265559,
+      "importance_pct": 26.56
+    },
+    {
+      "feature": "ozone",
+      "display_name": "O\u2083 (\u00b5g/m\u00b3)",
+      "importance": 0.061969,
+      "importance_pct": 6.2
+    },
+    {
+      "feature": "sulphur_dioxide",
+      "display_name": "SO\u2082 (\u00b5g/m\u00b3)",
+      "importance": 0.043069,
+      "importance_pct": 4.31
+    },
+    {
+      "feature": "nitrogen_dioxide",
+      "display_name": "NO\u2082 (\u00b5g/m\u00b3)",
+      "importance": 0.037299,
+      "importance_pct": 3.73
+    },
+    {
+      "feature": "carbon_monoxide",
+      "display_name": "CO (\u00b5g/m\u00b3)",
+      "importance": 0.032253,
+      "importance_pct": 3.23
+    }
+  ],
+  "ml_charts_generated": [
+    "visualisations\\15_actual_vs_predicted_scatter.png",
+    "visualisations\\16_actual_vs_predicted_over_time.png",
+    "visualisations\\17_feature_importance.png",
+    "visualisations\\18_residual_distribution.png",
+    "visualisations\\19_model_performance_comparison.png"
+  ]
+}

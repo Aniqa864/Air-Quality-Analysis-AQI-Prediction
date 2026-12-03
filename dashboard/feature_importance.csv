@@ -1,0 +1,7 @@
+feature,display_name,importance,importance_pct
+pm2_5,PM2.5 (µg/m³),0.559851,55.99
+pm10,PM10 (µg/m³),0.265559,26.56
+ozone,O₃ (µg/m³),0.061969,6.2
+sulphur_dioxide,SO₂ (µg/m³),0.043069,4.31
+nitrogen_dioxide,NO₂ (µg/m³),0.037299,3.73
+carbon_monoxide,CO (µg/m³),0.032253,3.23

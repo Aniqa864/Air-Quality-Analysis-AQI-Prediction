@@ -1,0 +1,56 @@
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Logs & temporary files
+logs/*.log
+*.tmp
+*.bak
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Note: Keep generated project outputs (data/, models/, database/, visualisations/, dashboard/)
+# or ignore large binaries if submitting source-only; uncomment below if needed:
+# models/*.pkl
+# database/*.db
+# Project backups
+backups/
+dashboard_*/
+*.zip
+# Power BI local cache
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+secrets.json
+# Logs
+logs/
+# Unnecessary documentation
+VIVA_GUIDE.md
+
+# Generated trained model
+models/*.pkl
+
+# Generated trained model
+models/*.pkl
+# Older Power BI report
+/dashboard/*.pbip
+/dashboard/*.Report/
+/dashboard/*.SemanticModel/
+# Local Power BI files
+/Final_Dashboard/*.pbix
+/Final_Dashboard/*.pbip
+/Final_Dashboard/*.Report/
+/Final_Dashboard/*.SemanticModel/

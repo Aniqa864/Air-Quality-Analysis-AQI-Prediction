@@ -1,0 +1,187 @@
+// ============================================================================
+// DAX Measures for Power BI Dashboard: Air Quality Analysis & AQI Prediction
+// Table names assumed after Power Query import:
+//   1. power_bi_dataset   (main fact table from dashboard/power_bi_dataset.csv)
+//   2. model_metrics      (model comparison table from dashboard/model_metrics.csv)
+//   3. feature_importance (RF feature importance from dashboard/feature_importance.csv)
+// ============================================================================
+
+// --- Page 1: Air Quality Overview KPIs ---
+
+Total Records =
+COUNTROWS(power_bi_dataset)
+
+Valid AQI Records =
+CALCULATE(
+    COUNTROWS(power_bi_dataset),
+    power_bi_dataset[aqi_out_of_documented_range] = FALSE()
+)
+
+Out-of-Range AQI Records =
+CALCULATE(
+    COUNTROWS(power_bi_dataset),
+    power_bi_dataset[aqi_out_of_documented_range] = TRUE()
+)
+
+Average AQI =
+CALCULATE(
+    AVERAGE(power_bi_dataset[us_aqi]),
+    power_bi_dataset[aqi_out_of_documented_range] = FALSE()
+)
+
+Latest Timestamp =
+CALCULATE(
+    MAX(power_bi_dataset[timestamp]),
+    power_bi_dataset[aqi_out_of_documented_range] = FALSE()
+)
+
+Latest Available AQI =
+VAR MaxTime =
+    CALCULATE(
+        MAX(power_bi_dataset[timestamp]),
+        ALLSELECTED(power_bi_dataset),
+        power_bi_dataset[aqi_out_of_documented_range] = FALSE()
+    )
+RETURN
+    CALCULATE(
+        AVERAGE(power_bi_dataset[us_aqi]),
+        power_bi_dataset[timestamp] = MaxTime,
+        power_bi_dataset[aqi_out_of_documented_range] = FALSE()
+    )
+
+Most Polluted City =
+VAR CityAvg =
+    SUMMARIZE(
+        ALLSELECTED(power_bi_dataset[city]),
+        power_bi_dataset[city],
+        "AvgAQI", [Average AQI]
+    )
+VAR TopCity =
+    TOPN(1, CityAvg, [AvgAQI], DESC)
+RETURN
+    MAXX(TopCity, power_bi_dataset[city])
+
+Most Polluted City AQI =
+VAR CityAvg =
+    SUMMARIZE(
+        ALLSELECTED(power_bi_dataset[city]),
+        power_bi_dataset[city],
+        "AvgAQI", [Average AQI]
+    )
+RETURN
+    MAXX(CityAvg, [AvgAQI])
+
+Least Polluted City =
+VAR CityAvg =
+    SUMMARIZE(
+        ALLSELECTED(power_bi_dataset[city]),
+        power_bi_dataset[city],
+        "AvgAQI", [Average AQI]
+    )
+VAR BottomCity =
+    TOPN(1, CityAvg, [AvgAQI], ASC)
+RETURN
+    MAXX(BottomCity, power_bi_dataset[city])
+
+Least Polluted City AQI =
+VAR CityAvg =
+    SUMMARIZE(
+        ALLSELECTED(power_bi_dataset[city]),
+        power_bi_dataset[city],
+        "AvgAQI", [Average AQI]
+    )
+RETURN
+    MINX(CityAvg, [AvgAQI])
+
+Unhealthy Hours Pct =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(power_bi_dataset),
+        power_bi_dataset[aqi_out_of_documented_range] = FALSE(),
+        power_bi_dataset[us_aqi] > 100
+    ),
+    [Valid AQI Records],
+    0
+)
+
+// --- Page 2: Pollutant Analysis KPIs ---
+
+Average PM2.5 =
+AVERAGE(power_bi_dataset[pm2_5])
+
+Average PM10 =
+AVERAGE(power_bi_dataset[pm10])
+
+Average CO =
+AVERAGE(power_bi_dataset[carbon_monoxide])
+
+Average NO2 =
+AVERAGE(power_bi_dataset[nitrogen_dioxide])
+
+Average SO2 =
+AVERAGE(power_bi_dataset[sulphur_dioxide])
+
+Average O3 =
+AVERAGE(power_bi_dataset[ozone])
+
+// --- Page 3: AQI Prediction & Model Evaluation Measures ---
+
+Test Actual AQI =
+CALCULATE(
+    AVERAGE(power_bi_dataset[actual_aqi]),
+    power_bi_dataset[is_test_set] = TRUE(),
+    power_bi_dataset[aqi_out_of_documented_range] = FALSE()
+)
+
+Test Predicted AQI =
+CALCULATE(
+    AVERAGE(power_bi_dataset[predicted_aqi]),
+    power_bi_dataset[is_test_set] = TRUE(),
+    power_bi_dataset[aqi_out_of_documented_range] = FALSE()
+)
+
+Mean Absolute Prediction Error =
+CALCULATE(
+    AVERAGE(power_bi_dataset[absolute_error]),
+    power_bi_dataset[is_test_set] = TRUE(),
+    power_bi_dataset[aqi_out_of_documented_range] = FALSE()
+)
+
+Mean Signed Residual =
+CALCULATE(
+    AVERAGE(power_bi_dataset[prediction_error]),
+    power_bi_dataset[is_test_set] = TRUE(),
+    power_bi_dataset[aqi_out_of_documented_range] = FALSE()
+)
+
+RF R2 Score =
+CALCULATE(
+    MAX(model_metrics[r2_score]),
+    model_metrics[is_primary] = TRUE()
+)
+
+RF RMSE =
+CALCULATE(
+    MAX(model_metrics[rmse]),
+    model_metrics[is_primary] = TRUE()
+)
+
+RF MAE =
+CALCULATE(
+    MAX(model_metrics[mae]),
+    model_metrics[is_primary] = TRUE()
+)
+
+// --- Dynamic AQI Category Color Helper (for Conditional Formatting) ---
+
+AQI Category Color =
+SWITCH(
+    SELECTEDVALUE(power_bi_dataset[aqi_category]),
+    "Good", "#2E8B57",
+    "Moderate", "#E6B800",
+    "Unhealthy for Sensitive Groups", "#FF7E00",
+    "Unhealthy", "#D9381E",
+    "Very Unhealthy", "#8F3F97",
+    "Hazardous", "#7E0023",
+    "#006D77"
+)

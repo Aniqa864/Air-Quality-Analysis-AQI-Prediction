@@ -1,0 +1,115 @@
+{
+  "total_records": 23168,
+  "valid_aqi_records": 23079,
+  "out_of_documented_range_aqi_records": 89,
+  "date_range": {
+    "start": "2026-08-04 00:00:00",
+    "end": "2026-12-02 15:00:00"
+  },
+  "overall_us_aqi": {
+    "mean": 113.65,
+    "median": 99.0,
+    "min": 22.0,
+    "max": 500.0
+  },
+  "most_polluted_city": {
+    "city": "Noida",
+    "mean_us_aqi": 185.38,
+    "max_us_aqi": 500.0
+  },
+  "least_polluted_city": {
+    "city": "Bengaluru",
+    "mean_us_aqi": 67.17,
+    "max_us_aqi": 164.0
+  },
+  "city_aqi_summary": {
+    "Noida": {
+      "mean": 185.38,
+      "median": 177.0,
+      "min": 70.0,
+      "max": 500.0
+    },
+    "Delhi": {
+      "mean": 167.97,
+      "median": 164.0,
+      "min": 70.0,
+      "max": 409.0
+    },
+    "Mumbai": {
+      "mean": 124.84,
+      "median": 113.0,
+      "min": 50.0,
+      "max": 300.0
+    },
+    "Kolkata": {
+      "mean": 120.38,
+      "median": 109.0,
+      "min": 30.0,
+      "max": 285.0
+    },
+    "Hyderabad": {
+      "mean": 84.94,
+      "median": 81.0,
+      "min": 34.0,
+      "max": 153.0
+    },
+    "Pune": {
+      "mean": 81.73,
+      "median": 86.0,
+      "min": 24.0,
+      "max": 163.0
+    },
+    "Chennai": {
+      "mean": 79.04,
+      "median": 69.0,
+      "min": 22.0,
+      "max": 196.0
+    },
+    "Bengaluru": {
+      "mean": 67.17,
+      "median": 58.0,
+      "min": 26.0,
+      "max": 164.0
+    }
+  },
+  "correlations_with_us_aqi": {
+    "pm2_5": 0.8063,
+    "pm10": 0.6408,
+    "carbon_monoxide": 0.5219,
+    "nitrogen_dioxide": 0.5057,
+    "sulphur_dioxide": 0.6955,
+    "ozone": 0.3149
+  },
+  "peak_pollution_hour_ist": 18,
+  "lowest_pollution_hour_ist": 6,
+  "seasonal_mean_us_aqi": {
+    "Monsoon": 87.01,
+    "Post-Monsoon": 137.79,
+    "Winter": 154.62
+  },
+  "aqi_category_counts": {
+    "Moderate": 9233,
+    "Unhealthy": 5131,
+    "Unhealthy for Sensitive Groups": 4215,
+    "Good": 2580,
+    "Very Unhealthy": 1743,
+    "Hazardous": 177
+  },
+  "charts_generated_count": 14,
+  "charts_generated": [
+    "visualisations\\01_average_aqi_by_city.png",
+    "visualisations\\02_daily_aqi_trends.png",
+    "visualisations\\03_monthly_aqi_trends.png",
+    "visualisations\\04_hourly_pollution_patterns.png",
+    "visualisations\\05_pm25_concentration_trends.png",
+    "visualisations\\06_pm10_concentration_trends.png",
+    "visualisations\\07_city_wise_pollutant_comparison.png",
+    "visualisations\\08_pollutant_correlation_heatmap.png",
+    "visualisations\\09_aqi_category_distribution.png",
+    "visualisations\\10_pollutant_concentration_distribution.png",
+    "visualisations\\11_most_and_least_polluted_cities.png",
+    "visualisations\\12_pollutants_vs_aqi_relationship.png",
+    "visualisations\\13_seasonal_pollution_patterns.png",
+    "visualisations\\14_pollutant_boxplots_outliers.png"
+  ]
+}

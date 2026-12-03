@@ -1,0 +1,4 @@
+model_name,r2_score,rmse,mae,is_primary
+Mean Baseline (Dummy),-0.5647,71.2344,56.9126,False
+Linear Regression Baseline,0.5885,36.5291,26.6885,False
+Random Forest Regressor,0.7179,30.2469,22.8182,True

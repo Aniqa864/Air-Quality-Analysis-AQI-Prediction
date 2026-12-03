@@ -1,0 +1,50 @@
+{
+  "original_records": 23168,
+  "duplicates_removed": 0,
+  "invalid_timestamps_removed": 0,
+  "invalid_numeric_coerced_to_na": 0,
+  "negative_values_replaced_with_na": 0,
+  "aqi_out_of_documented_range_records": 89,
+  "aqi_valid_records": 23079,
+  "missing_aqi_targets_dropped": 0,
+  "unresolved_feature_na_dropped": 0,
+  "invalid_records_handled_total": 0,
+  "missing_values_before": {
+    "pm2_5": 0,
+    "pm10": 0,
+    "carbon_monoxide": 0,
+    "nitrogen_dioxide": 0,
+    "sulphur_dioxide": 0,
+    "ozone": 0,
+    "us_aqi": 0
+  },
+  "missing_values_after": {
+    "pm2_5": 0,
+    "pm10": 0,
+    "carbon_monoxide": 0,
+    "nitrogen_dioxide": 0,
+    "sulphur_dioxide": 0,
+    "ozone": 0,
+    "us_aqi": 0
+  },
+  "iqr_outlier_flags_by_column": {
+    "pm2_5": 661,
+    "pm10": 685,
+    "carbon_monoxide": 834,
+    "nitrogen_dioxide": 876,
+    "sulphur_dioxide": 659,
+    "ozone": 383,
+    "us_aqi": 914
+  },
+  "final_records": 23168,
+  "cities_count": 8,
+  "units_verified": {
+    "pm2_5": "\u00b5g/m\u00b3",
+    "pm10": "\u00b5g/m\u00b3",
+    "carbon_monoxide": "\u00b5g/m\u00b3",
+    "nitrogen_dioxide": "\u00b5g/m\u00b3",
+    "sulphur_dioxide": "\u00b5g/m\u00b3",
+    "ozone": "\u00b5g/m\u00b3",
+    "us_aqi": "US AQI"
+  }
+}
